@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rainy Day Adventure - ESL Lesson & Game</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for Kids-friendly UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+        .kids-title {
+            font-family: 'Fredoka', sans-serif;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating-cloud {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes drizzle {
+            0% { transform: translateY(-20px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100px); opacity: 0; }
+        }
+        .rain-drop-decor {
+            animation: drizzle 2s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-sky-100 to-blue-200 min-h-full flex flex-col justify-between overflow-x-hidden text-slate-800">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="bg-white/80 backdrop-blur-md border-b-2 border-sky-200 sticky top-0 z-50 px-4 py-3 shadow-sm">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <!-- App Title -->
+            <div class="flex items-center gap-3">
+                <span class="text-4xl">🌧️</span>
+                <div>
+                    <h1 class="kids-title text-2xl font-bold text-sky-600 tracking-wide">The Rainy Day Adventure!</h1>
+                    <p class="text-xs text-sky-500 font-semibold uppercase tracking-wider">ESL English Lesson & Game</p>
+                </div>
+            </div>
+            
+            <!-- 30-Min Lesson Timer & Progress Bar -->
+            <div class="flex items-center gap-4 w-full sm:w-auto">
+                <!-- Visual Steps -->
+                <div class="flex items-center gap-1 bg-sky-50 rounded-full px-3 py-1.5 border border-sky-100 text-xs font-bold text-sky-700 w-full justify-around sm:w-auto">
+                    <span id="step-badge-lesson" class="bg-sky-500 text-white px-2 py-0.5 rounded-full shadow-sm transition-all">1. Learn 📖</span>
+                    <span class="text-sky-300">➔</span>
+                    <span id="step-badge-game" class="bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full transition-all">2. Play 🎮</span>
+                    <span class="text-sky-300">➔</span>
+                    <span id="step-badge-quiz" class="bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full transition-all">3. Quiz 🧠</span>
+                    <span class="text-sky-300">➔</span>
+                    <span id="step-badge-certificate" class="bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full transition-all">4. Win 🏆</span>
+                </div>
+
+                <!-- Suggested Time Indicator -->
+                <div class="hidden md:flex flex-col items-end shrink-0">
+                    <span class="text-xs text-slate-500 font-medium">Lesson Time</span>
+                    <div class="flex items-center gap-1 text-sky-600 font-bold">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="timer-display">30:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APP WRAPPER -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-grow flex flex-col justify-center items-center">
+        
+        <!-- ================= PAGE 0: WELCOME & ONBOARDING ================= -->
+        <section id="screen-welcome" class="w-full max-w-2xl bg-white rounded-3xl p-8 shadow-xl border-4 border-sky-300 text-center relative overflow-hidden transition-all duration-300 transform scale-100">
+            <!-- Decorative Background SVGs -->
+            <div class="absolute -top-10 -left-10 text-sky-100 opacity-60 text-9xl floating-cloud">☁️</div>
+            <div class="absolute -bottom-10 -right-10 text-yellow-100 opacity-60 text-9xl floating-cloud" style="animation-delay: 2s;">☀️</div>
+
+            <span class="text-7xl block mb-4 floating-cloud">🐸</span>
+            <h2 class="kids-title text-3xl sm:text-4xl font-black text-sky-600 mb-2">Hello, Adventurer!</h2>
+            <p class="text-lg sm:text-xl text-slate-600 mb-6 font-semibold">Ready to learn all about <span class="text-sky-500 underline decoration-sky-300 decoration-wavy">Rain</span> in English?</p>
+            
+            <!-- Quick overview of what they will do -->
+            <div class="bg-sky-50 rounded-2xl p-5 border-2 border-sky-100 mb-6 text-left space-y-3">
+                <h3 class="font-bold text-sky-700 text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap"></i> Today's 30-Minute Plan:
+                </h3>
+                <ul class="space-y-2 text-slate-600 text-sm sm:text-base">
+                    <li class="flex items-start gap-2">
+                        <span class="text-sky-500">✔</span> 
+                        <span><strong>10 Mins:</strong> Learn 8 magic rain words with sound! 📖</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-sky-500">✔</span> 
+                        <span><strong>10 Mins:</strong> Help <em>Splash the Frog</em> catch correct words! 🎮</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-sky-500">✔</span> 
+                        <span><strong>5 Mins:</strong> Take the Rain Storm Quiz! 🧠</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-sky-500">✔</span> 
+                        <span><strong>5 Mins:</strong> Get your official Rain Certificate! 🏆</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Student Name Input to customize experience and certificate -->
+            <div class="mb-8 max-w-md mx-auto">
+                <label for="student-name" class="block text-slate-700 font-bold mb-2 text-sm">Type your first name to start:</label>
+                <input type="text" id="student-name" placeholder="E.g., Leo, Sophia..." class="w-full text-center px-4 py-3 rounded-xl border-2 border-sky-200 focus:outline-none focus:border-sky-500 text-lg font-bold transition-all shadow-inner">
+            </div>
+
+            <button onclick="startAdventure()" id="btn-start" class="bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-500 hover:to-blue-600 text-white font-extrabold text-xl px-12 py-4 rounded-2xl shadow-lg border-b-4 border-blue-700 hover:translate-y-0.5 active:translate-y-1 transition-all">
+                Let's Start! <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+        </section>
+
+        <!-- ================= PAGE 1: INTERACTIVE VOCABULARY LESSON ================= -->
+        <section id="screen-lesson" class="w-full hidden flex-col transition-all duration-300">
+            <!-- Instructions Header -->
+            <div class="text-center mb-6">
+                <span class="bg-sky-100 text-sky-700 text-xs font-black uppercase px-3 py-1.5 rounded-full tracking-wider">Step 1: Learning Magic</span>
+                <h2 class="kids-title text-3xl font-black text-slate-800 mt-2">Rainy Day Vocabulary 📖</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">Click each card to listen, learn, and mark it as complete. Master all 8 to unlock the game!</p>
+            </div>
+
+            <!-- Vocabulary Cards Grid -->
+            <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+                <!-- Cards will be populated here dynamically by JS -->
+            </div>
+
+            <!-- Progress & Navigation -->
+            <div class="mt-8 bg-white rounded-2xl p-5 border-2 border-sky-100 flex flex-col md:flex-row justify-between items-center gap-4 w-full shadow-md">
+                <div class="flex items-center gap-3">
+                    <div class="relative w-12 h-12 flex items-center justify-center bg-sky-100 text-sky-600 font-black text-xl rounded-full border-2 border-sky-200">
+                        <span id="vocab-progress-text">0/8</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-700 text-sm">Your Lesson Progress</h4>
+                        <div class="w-40 sm:w-60 bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-200 mt-1">
+                            <div id="vocab-progress-bar" class="bg-gradient-to-r from-sky-400 to-blue-500 h-full w-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Go to Game Button (initially locked/disabled style) -->
+                <button id="btn-to-game" onclick="goToGame()" class="bg-slate-300 text-slate-500 font-extrabold px-8 py-3.5 rounded-xl cursor-not-allowed transition-all shadow flex items-center gap-2">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Unlock Raindrop Catcher Game</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: RAINDROP CATCHER GAME ================= -->
+        <section id="screen-game" class="w-full hidden flex-col transition-all duration-300">
+            <!-- Instructions Header -->
+            <div class="text-center mb-4">
+                <span class="bg-emerald-100 text-emerald-700 text-xs font-black uppercase px-3 py-1.5 rounded-full tracking-wider">Step 2: Action Time!</span>
+                <h2 class="kids-title text-3xl font-black text-slate-800 mt-2">Raindrop Catcher Game 🎮</h2>
+                <p class="text-slate-600 text-xs sm:text-sm mt-1">Move Splash the Frog to catch the falling raindrops that match the clue! Earn <strong>100 points</strong> to unlock the quiz!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full items-stretch">
+                <!-- Left panel: Current Clue & Score -->
+                <div class="bg-white rounded-2xl p-5 border-2 border-sky-200 shadow-md flex flex-col justify-between gap-4">
+                    <!-- Target Display -->
+                    <div class="space-y-3">
+                        <span class="text-xs font-extrabold uppercase text-slate-400 block tracking-widest">CURRENT MISSION</span>
+                        <div class="bg-sky-50 border-2 border-sky-100 rounded-xl p-4 text-center">
+                            <p class="text-xs text-sky-600 font-black uppercase">Catch the Raindrop for:</p>
+                            <h3 id="game-target-emoji" class="text-5xl my-2">💧</h3>
+                            <h4 id="game-target-clue" class="text-lg font-extrabold text-sky-700 leading-snug">Loading Clue...</h4>
+                        </div>
+                    </div>
+
+                    <!-- Scores & Goals -->
+                    <div class="space-y-3 border-t-2 border-slate-100 pt-4">
+                        <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
+                            <span class="text-sm font-bold text-slate-600"><i class="fa-solid fa-star text-yellow-400 mr-1"></i> Current Score:</span>
+                            <span id="game-score" class="text-2xl font-black text-emerald-500">0</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
+                            <span class="text-sm font-bold text-slate-600"><i class="fa-solid fa-flag text-sky-500 mr-1"></i> Next Milestone:</span>
+                            <span class="text-sm font-black text-slate-700 bg-sky-100 px-2.5 py-1 rounded-full">100 Pts</span>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 text-amber-800 text-xs p-3 rounded-xl space-y-1">
+                            <p class="font-bold flex items-center gap-1"><i class="fa-solid fa-keyboard"></i> Controls:</p>
+                            <p>• Desktop: Use <strong>Mouse Pointer</strong> to slide frog, or <strong>Arrow Keys</strong>.</p>
+                            <p>• Tablet/Phone: Drag screen or use the big blue buttons below!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle/Right columns: The Canvas Game Box -->
+                <div class="lg:col-span-2 bg-slate-900 rounded-2xl overflow-hidden shadow-xl border-4 border-sky-300 relative flex flex-col">
+                    <!-- Game HUD Overlay -->
+                    <div class="absolute top-3 left-3 right-3 flex justify-between items-center pointer-events-none z-10">
+                        <div class="bg-black/50 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-2">
+                            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span>Level: <span id="game-level">Vocabulary Matching</span></span>
+                        </div>
+                        <div class="bg-black/50 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-2">
+                            <span>Hearts:</span>
+                            <span id="game-hearts" class="text-red-500 tracking-wide">❤️❤️❤️</span>
+                        </div>
+                    </div>
+
+                    <!-- CANVAS -->
+                    <div class="relative flex-grow bg-sky-950 min-h-[350px] sm:min-h-[420px] max-h-[500px]">
+                        <canvas id="gameCanvas" class="w-full h-full block bg-gradient-to-b from-sky-950 to-indigo-950"></canvas>
+                        
+                        <!-- Start / Pause / Game Over Screen Overlay -->
+                        <div id="game-overlay" class="absolute inset-0 bg-black/75 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 z-20">
+                            <div class="max-w-md space-y-4">
+                                <span id="overlay-emoji" class="text-6xl block animate-bounce">🐸</span>
+                                <h3 id="overlay-title" class="kids-title text-3xl font-black text-white">Let's Catch Raindrops!</h3>
+                                <p id="overlay-desc" class="text-slate-300 text-sm sm:text-base">Help Splash the Frog catch the raindrops with correct definitions or pictures. Dodge the wrong ones!</p>
+                                <button id="btn-start-game" onclick="startGameLoop()" class="bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-lg px-8 py-3.5 rounded-xl shadow-lg hover:scale-105 transition-all">
+                                    Start Game ➔
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Touch Controls Panel (Always visible for easy access on tablets) -->
+                    <div class="bg-slate-800 p-3 flex justify-between items-center border-t-2 border-slate-700">
+                        <button id="btn-control-left" class="bg-sky-500 active:bg-sky-600 text-white font-black px-6 py-4 rounded-xl flex items-center gap-2 select-none shadow-md">
+                            <i class="fa-solid fa-arrow-left text-xl"></i> Move Left
+                        </button>
+                        <span class="text-xs text-slate-400 font-bold hidden sm:inline">Use screen buttons or keyboard keys!</span>
+                        <button id="btn-control-right" class="bg-sky-500 active:bg-sky-600 text-white font-black px-6 py-4 rounded-xl flex items-center gap-2 select-none shadow-md">
+                            Move Right <i class="fa-solid fa-arrow-right text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lock and proceed buttons -->
+            <div class="mt-8 flex justify-between items-center">
+                <button onclick="changeScreen('screen-lesson')" class="text-sky-600 hover:text-sky-800 font-bold flex items-center gap-1 text-sm bg-white border border-sky-200 px-4 py-2 rounded-xl shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Review Lesson
+                </button>
+                <button id="btn-to-quiz" onclick="goToQuiz()" class="bg-slate-300 text-slate-500 font-extrabold px-8 py-3.5 rounded-xl cursor-not-allowed transition-all shadow flex items-center gap-2">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Unlock Quiz Challenge</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: STORM CLOUD QUIZ ================= -->
+        <section id="screen-quiz" class="w-full max-w-2xl hidden flex-col transition-all duration-300 bg-white rounded-3xl p-6 sm:p-8 border-4 border-violet-300 shadow-xl relative overflow-hidden">
+            <!-- Decorative Thunder Background -->
+            <div class="absolute -top-10 -right-10 text-violet-100 opacity-60 text-9xl">⚡</div>
+            
+            <div class="text-center mb-6">
+                <span class="bg-violet-100 text-violet-700 text-xs font-black uppercase px-3 py-1.5 rounded-full tracking-wider">Step 3: Show What You Know</span>
+                <h2 class="kids-title text-3xl font-black text-slate-800 mt-2">The Storm Cloud Quiz ⚡</h2>
+                <p class="text-slate-600 text-sm mt-1">Answer 5 quick rain questions to clear the storm clouds and win!</p>
+            </div>
+
+            <!-- Quiz Main Block -->
+            <div class="space-y-6">
+                <!-- Progress & Question Tracker -->
+                <div class="flex justify-between items-center bg-violet-50 px-4 py-2.5 rounded-xl border border-violet-100">
+                    <span class="text-xs font-bold text-violet-700">QUESTION <span id="quiz-curr-num">1</span> OF 5</span>
+                    <div class="w-32 bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-violet-500 h-full w-1/5 transition-all"></div>
+                    </div>
+                </div>
+
+                <!-- Current Question Card -->
+                <div class="bg-slate-50 border-2 border-slate-100 rounded-2xl p-5 text-center">
+                    <span id="quiz-q-emoji" class="text-5xl block mb-2">💧</span>
+                    <h3 id="quiz-question-text" class="text-lg sm:text-xl font-black text-slate-800 leading-snug">
+                        What is water falling from the clouds called?
+                    </h3>
+                </div>
+
+                <!-- Answers Option Buttons -->
+                <div id="quiz-options-container" class="grid grid-cols-1 gap-3">
+                    <!-- Dynamic buttons go here -->
+                </div>
+
+                <!-- Quiz Feedback (Incorrect/Correct) Alert box (Custom, NO alert()) -->
+                <div id="quiz-feedback-box" class="hidden rounded-xl p-4 text-center font-bold text-sm transition-all duration-300">
+                    <p id="quiz-feedback-msg"></p>
+                </div>
+
+                <!-- Quiz Progress Control -->
+                <div class="flex justify-end pt-4">
+                    <button id="btn-quiz-next" onclick="nextQuizQuestion()" class="hidden bg-violet-600 hover:bg-violet-700 text-white font-extrabold px-6 py-3 rounded-xl transition-all shadow flex items-center gap-1">
+                        <span>Next Question</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: CERTIFICATE OF ACHIEVEMENT ================= -->
+        <section id="screen-certificate" class="w-full max-w-3xl hidden flex-col transition-all duration-300">
+            <div class="text-center mb-6">
+                <span class="bg-amber-100 text-amber-700 text-xs font-black uppercase px-3 py-1.5 rounded-full tracking-wider">Congratulations!</span>
+                <h2 class="kids-title text-3xl font-black text-slate-800 mt-2">You Passed the Rainy Adventure! 🏆</h2>
+                <p class="text-slate-600 text-sm mt-1">Excellent English learning today! Show your teacher or print this certificate.</p>
+            </div>
+
+            <!-- Beautiful Certificate Canvas Display -->
+            <div class="bg-white rounded-3xl p-8 border-8 border-double border-amber-400 shadow-2xl relative overflow-hidden bg-[radial-gradient(#fdfcf0_1px,transparent_1px)] [background-size:16px_16px] text-center max-w-2xl mx-auto">
+                <!-- Certificate Corner Graphics -->
+                <div class="absolute top-4 left-4 text-amber-300 text-xl font-bold">★</div>
+                <div class="absolute top-4 right-4 text-amber-300 text-xl font-bold">★</div>
+                <div class="absolute bottom-4 left-4 text-amber-300 text-xl font-bold">★</div>
+                <div class="absolute bottom-4 right-4 text-amber-300 text-xl font-bold">★</div>
+
+                <!-- Ribbon Emoji Badge -->
+                <span class="text-7xl block mb-2 floating-cloud">🏆</span>
+                
+                <h3 class="kids-title text-sm font-bold text-amber-600 tracking-widest uppercase mb-1">CERTIFICATE OF EXCELLENCE</h3>
+                <h4 class="text-xs text-slate-400 uppercase font-black tracking-widest mb-6">RAINY DAY ENGLISH CHALLENGE</h4>
+                
+                <p class="text-slate-500 text-sm italic">This is proudly awarded to:</p>
+                <h1 id="cert-student-name" class="kids-title text-4xl font-extrabold text-sky-600 my-4 border-b-2 border-dotted border-sky-300 pb-2 inline-block px-10">Adventurer</h1>
+                
+                <p class="text-slate-600 max-w-md mx-auto text-sm sm:text-base leading-relaxed">
+                    for learning <strong>8 Rain & weather words</strong>, catching raindrops in the sky, and acing the <strong>Storm Cloud Quiz</strong> with a score of:
+                </p>
+                
+                <!-- Final Stats -->
+                <div class="flex justify-center gap-6 my-6">
+                    <div class="bg-sky-50 border border-sky-100 rounded-xl px-4 py-2">
+                        <span class="text-xs text-slate-400 font-bold block">QUIZ SCORE</span>
+                        <span id="cert-quiz-score" class="text-xl font-extrabold text-sky-600">5/5</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-2">
+                        <span class="text-xs text-slate-400 font-bold block">CATCHER SCORE</span>
+                        <span id="cert-game-score" class="text-xl font-extrabold text-emerald-600">120 pts</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-end text-left mt-8 max-w-md mx-auto">
+                    <div>
+                        <p class="text-xs text-slate-400 font-bold">DATE</p>
+                        <p id="cert-date" class="text-sm font-bold text-slate-700">May 27, 2026</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-slate-400 font-bold">MISSION LEVEL</p>
+                        <p class="text-sm font-bold text-emerald-600">★ Rainy Master ★</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
+                <button onclick="window.print()" class="bg-amber-500 hover:bg-amber-600 text-white font-extrabold px-8 py-3.5 rounded-xl transition-all shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Print Certificate</span>
+                </button>
+                <button onclick="restartAdventure()" class="bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-8 py-3.5 rounded-xl transition-all shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-rotate-left"></i>
+                    <span>Play / Learn Again</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER WITH LESSON PLAN & TEACHER CORNER -->
+    <footer class="bg-slate-900 text-slate-300 py-6 border-t-4 border-sky-400 mt-12 px-4">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs">
+            <div>
+                <p class="font-bold text-sky-400 text-sm mb-1">👩‍🏫 Teacher's Dashboard Info (30-Minute Lesson)</p>
+                <p class="text-slate-400">Class Age target: 10 years old. ESL Level: Beginner to Intermediate. Goal: Vocabulary acquisition and recognition.</p>
+            </div>
+            <div class="flex gap-4">
+                <span class="bg-slate-800 px-3 py-1.5 rounded border border-slate-700">Vocabulary: 8 terms</span>
+                <span class="bg-slate-800 px-3 py-1.5 rounded border border-slate-700">Built-in TTS Speech Assistance</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SUCCESS MODAL (Custom Popup, avoiding alert) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/60 z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full border-4 border-sky-400 text-center shadow-2xl relative">
+            <span id="modal-emoji" class="text-6xl block mb-2">🎉</span>
+            <h3 id="modal-title" class="kids-title text-2xl font-black text-slate-800">Perfect!</h3>
+            <p id="modal-text" class="text-slate-600 mt-2 text-sm sm:text-base">You did an amazing job learning this word.</p>
+            <button onclick="closeCustomModal()" class="mt-6 bg-sky-500 hover:bg-sky-600 text-white font-black px-6 py-2.5 rounded-xl w-full shadow-md transition-all">
+                Awesome!
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN JAVASCRIPT GAME LOGIC & STATE -->
+    <script>
+        // ================= APPLICATION STATE =================
+        const state = {
+            studentName: "Adventurer",
+            currentTimerSeconds: 1800, // 30 mins
+            timerInterval: null,
+            learnedWords: new Set(),
+            vocabCount: 8,
+            gameScore: 0,
+            gameHearts: 3,
+            gameIsActive: false,
+            gameUnlocked: false,
+            quizUnlocked: false,
+            currentQuizIdx: 0,
+            quizScore: 0,
+            quizSelectedOption: null
+        };
+
+        // ================= 8 ESL VOCABULARY WORDS DATA =================
+        const vocabData = [
+            {
+                id: "precipitation",
+                word: "Precipitation",
+                emoji: "🌧️",
+                phonetic: "/prɪˌsɪp.ɪˈteɪ.ʃən/",
+                definition: "Water falling from the clouds (like rain or snow) to the ground.",
+                sentence: "Rain and snow are different types of precipitation."
+            },
+            {
+                id: "evaporation",
+                word: "Evaporation",
+                emoji: "💨",
+                phonetic: "/ɪˌvæp.əˈreɪ.ʃən/",
+                definition: "When heat turns wet water into invisible gas rising into the sky.",
+                sentence: "The sunshine turns the puddle water into steam by evaporation."
+            },
+            {
+                id: "condensation",
+                word: "Condensation",
+                emoji: "☁️",
+                phonetic: "/ˌkɒn.denˈseɪ.ʃən/",
+                definition: "When water gas gets cold and turns back into cloud drops.",
+                sentence: "Condensation forms clouds in the cold air."
+            },
+            {
+                id: "drizzle",
+                word: "Drizzle",
+                emoji: "🌦️",
+                phonetic: "/ˈdrɪz.əl/",
+                definition: "Very light, small raindrops that fall gently.",
+                sentence: "It is only a light drizzle, so you do not need a big coat."
+            },
+            {
+                id: "puddle",
+                word: "Puddle",
+                emoji: "💧",
+                phonetic: "/ˈpʌd.əl/",
+                definition: "A small, cute pool of water left on the ground after it rains.",
+                sentence: "Don't jump in the mud puddle with your clean shoes!"
+            },
+            {
+                id: "umbrella",
+                word: "Umbrella",
+                emoji: "☔",
+                phonetic: "/ʌmˈbrel.ə/",
+                definition: "A foldable tool we hold to protect us from rain.",
+                sentence: "Take your umbrella so you don't get wet!"
+            },
+            {
+                id: "raincoat",
+                word: "Raincoat",
+                emoji: "🧥",
+                phonetic: "/ˈreɪn.kəʊt/",
+                definition: "A waterproof jacket that keeps you warm and dry.",
+                sentence: "Zip up your yellow raincoat before going outside."
+            },
+            {
+                id: "storm",
+                word: "Storm",
+                emoji: "⚡",
+                phonetic: "/stɔːm/",
+                definition: "Strong wind and heavy rain with loud thunder and lightning.",
+                sentence: "We stayed indoors to play board games during the thunder storm."
+            }
+        ];
+
+        // ================= QUIZ DATA =================
+        const quizData = [
+            {
+                question: "What is water that falls from clouds (rain, snow) called?",
+                emoji: "🌧️",
+                options: ["Condensation", "Precipitation", "Evaporation", "Puddle"],
+                correct: 1,
+                hint: "It begins with 'Pre-'"
+            },
+            {
+                question: "When hot sun turns wet water on the road into steam in the sky, what is it?",
+                emoji: "☀️",
+                options: ["Drizzle", "Evaporation", "Storm", "Umbrella"],
+                correct: 1,
+                hint: "Think about 'vapor' going up."
+            },
+            {
+                question: "What is the small pool of water on the ground that is perfect for jumping?",
+                emoji: "💧",
+                options: ["Raincoat", "Condensation", "Puddle", "Storm"],
+                correct: 2,
+                hint: "Begins with 'P'"
+            },
+            {
+                question: "What is a very soft, light rain called?",
+                emoji: "🌦️",
+                options: ["Drizzle", "Storm", "Precipitation", "Evaporation"],
+                correct: 0,
+                hint: "Very tiny drops!"
+            },
+            {
+                question: "What keeps you dry when worn as a jacket?",
+                emoji: "🧥",
+                options: ["Umbrella", "Raincoat", "Puddle", "Condensation"],
+                correct: 1,
+                hint: "It has 'coat' in its name."
+            }
+        ];
+
+        // ================= TEXT-TO-SPEECH FUNCTION =================
+        function speakWord(word, contextId) {
+            if ('speechSynthesis' in window) {
+                // Cancel ongoing speakings first
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85; // slightly slower for ESL students to catch
+                utterance.pitch = 1.1; // a little friendly/higher pitch for kids
+                window.speechSynthesis.speak(utterance);
+
+                // Quick visual feedback on speaker icon
+                const btn = document.getElementById(`tts-btn-${contextId}`);
+                if (btn) {
+                    btn.classList.add('text-green-500', 'scale-110');
+                    setTimeout(() => {
+                        btn.classList.remove('text-green-500', 'scale-110');
+                    }, 1000);
+                }
+            } else {
+                showCustomModal("⚠️ Speech", "Sorry, your browser doesn't support speaking audio.", "😢");
+            }
+        }
+
+        // ================= CUSTOM MODAL POPUPS =================
+        function showCustomModal(title, msg, emoji = "🎉") {
+            document.getElementById('modal-emoji').innerText = emoji;
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-text').innerText = msg;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+        function closeCustomModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        // ================= TIME TIMER INITIALIZER =================
+        function startTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(() => {
+                if (state.currentTimerSeconds <= 0) {
+                    clearInterval(state.timerInterval);
+                    return;
+                }
+                state.currentTimerSeconds--;
+                const mins = Math.floor(state.currentTimerSeconds / 60);
+                const secs = state.currentTimerSeconds % 60;
+                document.getElementById('timer-display').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // ================= NAVIGATION CONTROL =================
+        function changeScreen(screenId) {
+            // Hide all screen sections
+            const screens = ['screen-welcome', 'screen-lesson', 'screen-game', 'screen-quiz', 'screen-certificate'];
+            screens.forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+            });
+            // Show requested screen
+            document.getElementById(screenId).classList.remove('hidden');
+
+            // Update header steps badges active classes
+            const stepLesson = document.getElementById('step-badge-lesson');
+            const stepGame = document.getElementById('step-badge-game');
+            const stepQuiz = document.getElementById('step-badge-quiz');
+            const stepCert = document.getElementById('step-badge-certificate');
+
+            // Reset classes
+            const inactiveClass = "bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full transition-all";
+            const activeClass = "bg-sky-500 text-white px-2 py-0.5 rounded-full shadow-sm transition-all";
+
+            stepLesson.className = inactiveClass;
+            stepGame.className = inactiveClass;
+            stepQuiz.className = inactiveClass;
+            stepCert.className = inactiveClass;
+
+            if (screenId === 'screen-lesson') stepLesson.className = activeClass;
+            if (screenId === 'screen-game') stepGame.className = "bg-emerald-500 text-white px-2 py-0.5 rounded-full shadow-sm transition-all";
+            if (screenId === 'screen-quiz') stepQuiz.className = "bg-violet-500 text-white px-2 py-0.5 rounded-full shadow-sm transition-all";
+            if (screenId === 'screen-certificate') stepCert.className = "bg-amber-500 text-white px-2 py-0.5 rounded-full shadow-sm transition-all";
+        }
+
+        // ================= ADVENTURE STARTER (ONBOARDING) =================
+        function startAdventure() {
+            const nameInp = document.getElementById('student-name').value.trim();
+            if (nameInp !== "") {
+                state.studentName = nameInp;
+            }
+            startTimer();
+            initializeVocabularyGrid();
+            changeScreen('screen-lesson');
+            showCustomModal("Wonderful!", `Let's learn English rain vocabulary, ${state.studentName}! Click on the cards to explore.`, "📖");
+        }
+
+        function restartAdventure() {
+            state.currentTimerSeconds = 1800; // Reset timer
+            state.learnedWords.clear();
+            state.gameScore = 0;
+            state.gameHearts = 3;
+            state.gameIsActive = false;
+            state.gameUnlocked = false;
+            state.quizUnlocked = false;
+            state.currentQuizIdx = 0;
+            state.quizScore = 0;
+            
+            // Re-render
+            updateVocabProgress();
+            
+            // Unlocked state visual reset
+            const btnGame = document.getElementById('btn-to-game');
+            btnGame.className = "bg-slate-300 text-slate-500 font-extrabold px-8 py-3.5 rounded-xl cursor-not-allowed transition-all shadow flex items-center gap-2";
+            btnGame.innerHTML = `<i class="fa-solid fa-lock"></i><span>Unlock Raindrop Catcher Game</span>`;
+            
+            const btnQuiz = document.getElementById('btn-to-quiz');
+            btnQuiz.className = "bg-slate-300 text-slate-500 font-extrabold px-8 py-3.5 rounded-xl cursor-not-allowed transition-all shadow flex items-center gap-2";
+            btnQuiz.innerHTML = `<i class="fa-solid fa-lock"></i><span>Unlock Quiz Challenge</span>`;
+
+            changeScreen('screen-welcome');
+        }
+
+        // ================= LESSON PAGE LOGIC =================
+        function initializeVocabularyGrid() {
+            const grid = document.getElementById('vocab-grid');
+            grid.innerHTML = ""; // Clear existing
+
+            vocabData.forEach(item => {
+                const card = document.createElement('div');
+                card.id = `vocab-card-${item.id}`;
+                card.className = "bg-white border-2 border-slate-100 hover:border-sky-300 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between text-center relative overflow-hidden group cursor-pointer";
+                card.onclick = () => toggleWordLearned(item.id);
+
+                card.innerHTML = `
+                    <!-- Checkmark Overlay Badge -->
+                    <div id="check-${item.id}" class="absolute top-2 right-2 text-emerald-500 text-lg opacity-0 transition-all">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <!-- Emoji & TTS Button -->
+                    <div class="relative flex justify-center mt-2 mb-3">
+                        <span class="text-6xl group-hover:scale-110 transition-transform select-none">${item.emoji}</span>
+                        <button id="tts-btn-${item.id}" onclick="event.stopPropagation(); speakWord('${item.word}', '${item.id}')" class="absolute bottom-0 right-4 bg-sky-100 text-sky-600 hover:bg-sky-200 w-8 h-8 rounded-full flex items-center justify-center transition-all shadow-sm" title="Listen to pronunciation">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Word & Phonetic -->
+                    <div>
+                        <h3 class="kids-title text-xl font-extrabold text-slate-800">${item.word}</h3>
+                        <p class="text-xs text-sky-500 font-bold mb-3">${item.phonetic}</p>
+                    </div>
+
+                    <!-- Meaning Box -->
+                    <div class="bg-sky-50 rounded-xl p-3 text-left border border-sky-100 min-h-[90px] flex items-center">
+                        <p class="text-xs text-slate-600 font-medium leading-relaxed">${item.definition}</p>
+                    </div>
+
+                    <!-- Completed Action Footer -->
+                    <button id="btn-learn-status-${item.id}" class="mt-4 w-full py-2 rounded-xl text-xs font-bold transition-all bg-sky-100 text-sky-700 hover:bg-sky-200">
+                        Mark Learned ✔
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleWordLearned(wordId) {
+            const isLearned = state.learnedWords.has(wordId);
+            const card = document.getElementById(`vocab-card-${wordId}`);
+            const check = document.getElementById(`check-${wordId}`);
+            const btn = document.getElementById(`btn-learn-status-${wordId}`);
+            const vocabObj = vocabData.find(v => v.id === wordId);
+
+            if (!isLearned) {
+                state.learnedWords.add(wordId);
+                card.classList.remove('border-slate-100', 'bg-white');
+                card.classList.add('border-emerald-300', 'bg-emerald-50/50');
+                check.classList.remove('opacity-0');
+                check.classList.add('opacity-100');
+                btn.className = "mt-4 w-full py-2 rounded-xl text-xs font-bold bg-emerald-500 text-white transition-all";
+                btn.innerHTML = `Learned! 🎉`;
+                
+                // Speak the word on learn
+                speakWord(vocabObj.word, wordId);
+            } else {
+                state.learnedWords.delete(wordId);
+                card.classList.remove('border-emerald-300', 'bg-emerald-50/50');
+                card.classList.add('border-slate-100', 'bg-white');
+                check.classList.remove('opacity-100');
+                check.classList.add('opacity-0');
+                btn.className = "mt-4 w-full py-2 rounded-xl text-xs font-bold bg-sky-100 text-sky-700 hover:bg-sky-200 transition-all";
+                btn.innerHTML = `Mark Learned ✔`;
+            }
+
+            updateVocabProgress();
+        }
+
+        function updateVocabProgress() {
+            const count = state.learnedWords.size;
+            document.getElementById('vocab-progress-text').innerText = `${count}/${state.vocabCount}`;
+            const pct = (count / state.vocabCount) * 100;
+            document.getElementById('vocab-progress-bar').style.width = `${pct}%`;
+
+            // If all 8 words are learned, unlock the game screen
+            const btnGame = document.getElementById('btn-to-game');
+            if (count >= state.vocabCount) {
+                state.gameUnlocked = true;
+                btnGame.className = "bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-extrabold px-8 py-3.5 rounded-xl cursor-pointer transition-all shadow shadow-emerald-200 scale-105";
+                btnGame.innerHTML = `<span>Go to Catcher Game!</span> <i class="fa-solid fa-arrow-right"></i>`;
+            } else {
+                state.gameUnlocked = false;
+                btnGame.className = "bg-slate-300 text-slate-500 font-extrabold px-8 py-3.5 rounded-xl cursor-not-allowed transition-all shadow flex items-center gap-2";
+                btnGame.innerHTML = `<i class="fa-solid fa-lock"></i><span>Unlock Raindrop Catcher Game</span>`;
+            }
+        }
+
+        function goToGame() {
+            if (!state.gameUnlocked) {
+                showCustomModal("Almost Ready!", "Please click and learn all 8 words to unlock the game! They are important!", "🔒");
+                return;
+            }
+            changeScreen('screen-game');
+            setupGame();
+        }
+
+        // ================= GAME PAGE LOGIC =================
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Game Entities
+        let player = {
+            x: 0,
+            y: 0,
+            width: 80,
+            height: 70,
+            speed: 15,
+            targetX: 0
+        };
+
+        let raindrops = [];
+        let currentGameClueIndex = 0;
+        let gameRequestFrameId = null;
+        let keys = { ArrowLeft: false, ArrowRight: false };
+
+        // Scale Canvas properly
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            // Place player
+            player.y = canvas.height - player.height - 10;
+            if (player.x === 0) {
+                player.x = canvas.width / 2 - player.width / 2;
+                player.targetX = player.x;
+            }
+        }
+
+        function setupGame() {
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            // Set up keyboard listeners
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                    keys[e.key] = true;
+                }
+            });
+            window.addEventListener('keyup', (e) => {
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                    keys[e.key] = false;
+                }
+            });
+
+            // Touch screen setup (Move to touch click)
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const rect = canvas.getBoundingClientRect();
+                player.x = touch.clientX - rect.left - player.width / 2;
+                // Keep inside bounds
+                if (player.x < 0) player.x = 0;
+                if (player.x > canvas.width - player.width) player.x = canvas.width - player.width;
+            }, { passive: false });
+
+            // On mouse move, slide frog
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                player.x = e.clientX - rect.left - player.width / 2;
+                // Keep inside bounds
+                if (player.x < 0) player.x = 0;
+                if (player.x > canvas.width - player.width) player.x = canvas.width - player.width;
+            });
+
+            // Touch buttons wire-up
+            const btnLeft = document.getElementById('btn-control-left');
+            const btnRight = document.getElementById('btn-control-right');
+            
+            btnLeft.onmousedown = btnLeft.ontouchstart = (e) => { e.preventDefault(); keys.ArrowLeft = true; };
+            btnLeft.onmouseup = btnLeft.ontouchend = (e) => { e.preventDefault(); keys.ArrowLeft = false; };
+            btnRight.onmousedown = btnRight.ontouchstart = (e) => { e.preventDefault(); keys.ArrowRight = true; };
+            btnRight.onmouseup = btnRight.ontouchend = (e) => { e.preventDefault(); keys.ArrowRight = false; };
+
+            // Initialize Game overlay text
+            document.getElementById('overlay-title').innerText = "Help Splash Catch Rain!";
+            document.getElementById('overlay-desc').innerHTML = `Hi <strong>${state.studentName}</strong>! Move Splash left & right. Catch the raindrops with the correct word. Avoid wrong ones! <br><br>👉 Reach <strong>100 Points</strong> to unlock the Quiz!`;
+            document.getElementById('game-overlay').classList.remove('hidden');
+        }
+
+        function spawnRaindrop() {
+            // Pick a word from vocab
+            const correctWordObj = vocabData[currentGameClueIndex];
+            
+            // Randomly decide if this drop is the correct one or a distracter
+            const isCorrect = Math.random() < 0.4;
+            let chosenWordObj = correctWordObj;
+            if (!isCorrect) {
+                // Pick a random incorrect one
+                const incorrects = vocabData.filter(v => v.id !== correctWordObj.id);
+                chosenWordObj = incorrects[Math.floor(Math.random() * incorrects.length)];
+            }
+
+            raindrops.push({
+                x: Math.random() * (canvas.width - 100) + 20,
+                y: -40,
+                width: 75,
+                height: 50,
+                speed: 2 + Math.random() * 2, // gently fall down
+                word: chosenWordObj.word,
+                emoji: chosenWordObj.emoji,
+                isCorrect: chosenWordObj.id === correctWordObj.id
+            });
+        }
+
+        function setNextGameTarget() {
+            // Select random index for next clue
+            currentGameClueIndex = Math.floor(Math.random() * vocabData.length);
+            const target = vocabData[currentGameClueIndex];
+
+            // Render Clue panel
+            document.getElementById('game-target-emoji').innerText = target.emoji;
+            document.getElementById('game-target-clue').innerText = target.definition;
+
+            // Pronounce clue name silently or prompt child
+            speakWord("Find " + target.word, "game");
+        }
+
+        function startGameLoop() {
+            document.getElementById('game-overlay').classList.add('hidden');
+            state.gameScore = 0;
+            state.gameHearts = 3;
+            state.gameIsActive = true;
+            raindrops = [];
+            
+            document.getElementById('game-score').innerText = state.gameScore;
+            updateHeartsUI();
+            setNextGameTarget();
+
+            // Clear frame just in case
+            if (gameRequestFrameId) cancelAnimationFrame(gameRequestFrameId);
+            gameLoop();
+        }
+
+        function updateHeartsUI() {
+            let heartsStr = "";
+            for (let i = 0; i < state.gameHearts; i++) {
+                heartsStr += "❤️";
+            }
+            if (state.gameHearts === 0) heartsStr = "💀 No lives!";
+            document.getElementById('game-hearts').innerText = heartsStr;
+        }
+
+        // DRAW ASSETS USING SVGS/SHAPES IN CANVAS (No external img urls)
+        function drawFrog(x, y, w, h) {
+            // draw body (bright cute emerald circle)
+            ctx.fillStyle = "#10b981"; // Emerald frog
+            ctx.beginPath();
+            ctx.ellipse(x + w/2, y + h/2 + 5, w/2 - 5, h/2 - 10, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Head / upper body
+            ctx.beginPath();
+            ctx.arc(x + w/2, y + h/2 - 8, w/2.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw Eyes
+            ctx.fillStyle = "#ffffff";
+            // Left eye
+            ctx.beginPath();
+            ctx.arc(x + w/2 - 15, y + h/2 - 24, 9, 0, Math.PI * 2);
+            ctx.fill();
+            // Right eye
+            ctx.beginPath();
+            ctx.arc(x + w/2 + 15, y + h/2 - 24, 9, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Pupil eyes
+            ctx.fillStyle = "#1e293b";
+            ctx.beginPath();
+            ctx.arc(x + w/2 - 15, y + h/2 - 24, 5, 0, Math.PI * 2);
+            ctx.arc(x + w/2 + 15, y + h/2 - 24, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Cheeks
+            ctx.fillStyle = "#f43f5e"; // Pink rosy
+            ctx.beginPath();
+            ctx.arc(x + w/2 - 18, y + h/2 - 12, 4, 0, Math.PI * 2);
+            ctx.arc(x + w/2 + 18, y + h/2 - 12, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Big happy Smile
+            ctx.strokeStyle = "#064e3b";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(x + w/2, y + h/2 - 12, 10, 0, Math.PI);
+            ctx.stroke();
+
+            // Crown or cute mark
+            ctx.fillStyle = "#fbbf24";
+            ctx.beginPath();
+            ctx.moveTo(x + w/2 - 5, y + h/2 - 32);
+            ctx.lineTo(x + w/2, y + h/2 - 38);
+            ctx.lineTo(x + w/2 + 5, y + h/2 - 32);
+            ctx.fill();
+        }
+
+        function gameLoop() {
+            if (!state.gameIsActive) return;
+
+            // Clear Screen with beautiful dark sky gradient
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            skyGrad.addColorStop(0, '#0f172a'); // slate-900
+            skyGrad.addColorStop(1, '#1e1b4b'); // indigo-950
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Spawn Drops
+            if (Math.random() < 0.015 && raindrops.length < 4) {
+                spawnRaindrop();
+            }
+
+            // Move Player via Keyboard arrow controls
+            if (keys.ArrowLeft) {
+                player.x -= player.speed;
+                if (player.x < 0) player.x = 0;
+            }
+            if (keys.ArrowRight) {
+                player.x += player.speed;
+                if (player.x > canvas.width - player.width) player.x = canvas.width - player.width;
+            }
+
+            // Draw Player Frog
+            drawFrog(player.x, player.y, player.width, player.height);
+
+            // Process Raindrops
+            for (let i = raindrops.length - 1; i >= 0; i--) {
+                const drop = raindrops[i];
+                drop.y += drop.speed;
+
+                // Draw raindrop body (cute speech bubble drop shape)
+                ctx.fillStyle = drop.isCorrect ? "#38bdf8" : "#94a3b8"; // Blue if correct, Slate gray if wrong
+                ctx.beginPath();
+                ctx.moveTo(drop.x + drop.width/2, drop.y);
+                // Tear shape arc
+                ctx.bezierCurveTo(drop.x + drop.width, drop.y + drop.height/2, drop.x + drop.width, drop.y + drop.height, drop.x + drop.width/2, drop.y + drop.height);
+                ctx.bezierCurveTo(drop.x, drop.y + drop.height, drop.x, drop.y + drop.height/2, drop.x + drop.width/2, drop.y);
+                ctx.fill();
+
+                // Drop Border
+                ctx.strokeStyle = "#f8fafc";
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Draw Text & Emoji inside raindrop
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 13px Nunito";
+                ctx.textAlign = "center";
+                // Emoji and text together
+                ctx.fillText(drop.emoji + " " + drop.word, drop.x + drop.width/2, drop.y + drop.height - 15);
+
+                // Collision Detection with Frog mouth/basket area
+                const hitX = (player.x < drop.x + drop.width) && (player.x + player.width > drop.x);
+                const hitY = (player.y < drop.y + drop.height) && (player.y + player.height > drop.y);
+
+                if (hitX && hitY) {
+                    // CATCH!
+                    raindrops.splice(i, 1);
+                    if (drop.isCorrect) {
+                        state.gameScore += 20;
+                        document.getElementById('game-score').innerText = state.gameScore;
+                        
+                        // Play praise sound/vibe synthesis
+                        if ('speechSynthesis' in window) {
+                            const utterance = new SpeechSynthesisUtterance("Splendid!");
+                            utterance.rate = 1.5;
+                            window.speechSynthesis.speak(utterance);
+                        }
+
+                        // Spark next target
+                        setNextGameTarget();
+                    } else {
+                        // Wrong drop! Loose heart
+                        state.gameHearts--;
+                        updateHeartsUI();
+
+                        if ('speechSynthesis' in window) {
+                            const utterance = new SpeechSynthesisUtterance("Oh no!");
+                            utterance.rate = 1.5;
+                            window.speechSynthesis.speak(utterance);
+                        }
+
+                        if (state.gameHearts <= 0) {
+                            endGame(false);
+                        }
+                    }
+                    continue;
+                }
+
+                // If raindrop touches ground
+                if (drop.y > canvas.height) {
+                    raindrops.splice(i, 1);
+                    // If they missed the correct one
+                    if (drop.isCorrect) {
+                        // harmless penalty or reminder
+                    }
+                }
+            }
+
+            // Check Milestone
+            if (state.gameScore >= 100) {
+                endGame(true);
+                return;
+            }
+
+            gameRequestFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        function endGame(won) {
+            state.gameIsActive = false;
+            cancelAnimationFrame(gameRequestFrameId);
+
+            const overlay = document.getElementById('game-overlay');
+            const title = document.getElementById('overlay-title');
+            const desc = document.getElementById('overlay-desc');
+            const btn = document.getElementById('btn-start-game');
+
+            overlay.classList.remove('hidden');
+
+            if (won) {
+                state.quizUnlocked = true;
+                title.innerText = "🏆 Victory! 100+ Points!";
+                desc.innerHTML = `Great catching! Splash the frog is happy and hydrated. <br><br>Now you are ready to ace the <strong>Storm Cloud Quiz!</strong>`;
+                btn.innerText = "Begin Quiz Challenge ➔";
+                btn.onclick = () => goToQuiz();
+
+                // Unlock quiz button
+                const btnToQuiz = document.getElementById('btn-to-quiz');
+                btnToQuiz.className = "bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 text-white font-extrabold px-8 py-3.5 rounded-xl cursor-pointer transition-all shadow shadow-violet-200 scale-105";
+                btnToQuiz.innerHTML = `<span>Go to Quiz!</span> <i class="fa-solid fa-arrow-right"></i>`;
+            } else {
+                title.innerText = "😢 Game Over!";
+                desc.innerHTML = `Oh no! Splash took too many storm clouds. Don't worry, you can try again!`;
+                btn.innerText = "Try Again ➔";
+                btn.onclick = () => startGameLoop();
+            }
+        }
+
+        function goToQuiz() {
+            if (!state.quizUnlocked) {
+                showCustomModal("Locked!", "Please reach 100 points in the Catcher Game to unlock the Quiz!", "🔒");
+                return;
+            }
+            changeScreen('screen-quiz');
+            loadQuizQuestion(0);
+        }
+
+        // ================= QUIZ LOGIC =================
+        function loadQuizQuestion(index) {
+            state.currentQuizIdx = index;
+            state.quizSelectedOption = null;
+            
+            const q = quizData[index];
+            document.getElementById('quiz-curr-num').innerText = index + 1;
+            document.getElementById('quiz-q-emoji').innerText = q.emoji;
+            document.getElementById('quiz-question-text').innerText = q.question;
+            
+            // Progress Bar
+            const barPct = ((index) / quizData.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${barPct}%`;
+
+            // Reset Feedback Box
+            const fbBox = document.getElementById('quiz-feedback-box');
+            fbBox.className = "hidden rounded-xl p-4 text-center font-bold text-sm transition-all";
+            
+            // Render Option Buttons
+            const optContainer = document.getElementById('quiz-options-container');
+            optContainer.innerHTML = "";
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-white border-2 border-slate-200 hover:border-violet-300 p-4 rounded-xl font-bold text-slate-700 hover:bg-violet-50/50 transition-all flex justify-between items-center";
+                btn.onclick = () => selectQuizOption(idx);
+                btn.innerHTML = `
+                    <span>${opt}</span>
+                    <span id="opt-icon-${idx}" class="text-slate-300"><i class="fa-regular fa-circle"></i></span>
+                `;
+                optContainer.appendChild(btn);
+            });
+
+            // Speak question for auditory support (Excellent for ESL)
+            speakWord(q.question, "quiz-q");
+
+            // Hide Next Button
+            document.getElementById('btn-quiz-next').classList.add('hidden');
+        }
+
+        function selectQuizOption(selectedIdx) {
+            if (state.quizSelectedOption !== null) return; // Prevent double answer submission
+
+            state.quizSelectedOption = selectedIdx;
+            const q = quizData[state.currentQuizIdx];
+            const optContainer = document.getElementById('quiz-options-container');
+            const buttons = optContainer.querySelectorAll('button');
+
+            // Find feedback container
+            const fbBox = document.getElementById('quiz-feedback-box');
+            const fbMsg = document.getElementById('quiz-feedback-msg');
+            fbBox.classList.remove('hidden');
+
+            const correctIdx = q.correct;
+            const correctWord = q.options[correctIdx];
+
+            if (selectedIdx === correctIdx) {
+                // Correct Answer
+                state.quizScore++;
+                
+                // Color Selected green
+                buttons[selectedIdx].className = "w-full text-left bg-emerald-50 border-2 border-emerald-400 p-4 rounded-xl font-bold text-emerald-800 transition-all flex justify-between items-center";
+                document.getElementById(`opt-icon-${selectedIdx}`).innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 text-xl"></i>`;
+                
+                fbBox.className = "rounded-xl p-4 text-center font-bold text-sm bg-emerald-50 border border-emerald-200 text-emerald-800 transition-all";
+                fbMsg.innerHTML = "🎉 Correct! Superb Job!";
+                speakWord("Fantastic! " + correctWord, "quiz-ok");
+            } else {
+                // Incorrect Answer
+                buttons[selectedIdx].className = "w-full text-left bg-rose-50 border-2 border-rose-400 p-4 rounded-xl font-bold text-rose-800 transition-all flex justify-between items-center";
+                document.getElementById(`opt-icon-${selectedIdx}`).innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 text-xl"></i>`;
+                
+                // Highlight the correct answer
+                buttons[correctIdx].className = "w-full text-left bg-emerald-50 border-2 border-emerald-400 p-4 rounded-xl font-bold text-emerald-800 transition-all flex justify-between items-center";
+                document.getElementById(`opt-icon-${correctIdx}`).innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 text-xl"></i>`;
+
+                fbBox.className = "rounded-xl p-4 text-center font-bold text-sm bg-amber-50 border border-amber-200 text-amber-800 transition-all";
+                fbMsg.innerHTML = `🧐 Hint: The correct answer was <strong>${correctWord}</strong>.`;
+                speakWord("No, the answer is " + correctWord, "quiz-err");
+            }
+
+            // Show Next Button
+            document.getElementById('btn-quiz-next').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            const nextIdx = state.currentQuizIdx + 1;
+            if (nextIdx < quizData.length) {
+                loadQuizQuestion(nextIdx);
+            } else {
+                // Finished Quiz! Show certificate
+                showCertificate();
+            }
+        }
+
+        // ================= CERTIFICATE GENERATOR =================
+        function showCertificate() {
+            changeScreen('screen-certificate');
+
+            // Fill name
+            document.getElementById('cert-student-name').innerText = state.studentName;
+            
+            // Fill scores
+            document.getElementById('cert-quiz-score').innerText = `${state.quizScore}/${quizData.length}`;
+            document.getElementById('cert-game-score').innerText = `${state.gameScore} Pts`;
+
+            // Fill Date
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            document.getElementById('cert-date').innerText = dateStr;
+
+            // Congratulatory Sound!
+            speakWord(`Congratulations ${state.studentName}! You passed the weather master course!`, "cert");
+        }
+
+        // Run Onload setup
+        window.onload = function() {
+            // Initializing visual configurations
+        };
+    </script>
+</body>
+</html>
